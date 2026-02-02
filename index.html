@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Message</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #333;
+      font-size: 16px;
+    }
+
+    .photo-box {
+      width: 100%;
+      height: 250px;
+      border: 2px dashed #ff4d6d;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 15px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .btn {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>For You ❤️</h1>
+    <p>Unaku mattum than intha page 😌</p>
+
+    <div class="photo-box" id="photoBox">
+      <span id="photoText">Photo add pannunga 📸</span>
+      <img id="preview" style="display:none;" />
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" />
+
+    <button class="btn" onclick="document.getElementById('photoInput').click()">
+      Add Photo
+    </button>
+
+    <button class="btn" onclick="openLink()">
+      Open Surprise 💌
+    </button>
+  </div>
+
+  <script>
+    const input = document.getElementById("photoInput");
+    const preview = document.getElementById("preview");
+    const text = document.getElementById("photoText");
+
+    input.addEventListener("change", function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+          text.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+  window.open("https://example.com", "_blank");
+    }
+  </script>
+
+</body>
+</html>
